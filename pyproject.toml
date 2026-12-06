@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maxbound"
+version = "0.1.0"
+description = "Sound floating-point error bounds between a model and its compiled version"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.15.0",
+    "numpy==2.5.5",
+]
+
+[project.optional-dependencies]
+hf = ["transformers==5.26.0"]
+test = ["pytest==9.2.0"]
+dev = ["transformers==5.26.0", "pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "compile: needs a working torch.compile toolchain (C++ compiler); skipped otherwise",
+    "hf: downloads/uses a pretrained Hugging Face model; skipped if unavailable",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
